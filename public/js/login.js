@@ -1,7 +1,6 @@
 'use strict';
 
-/* Вход и регистрация. Данные уходят на сервер, после успеха сервер ставит cookie сессии,
-   а мы переходим на страницу по роли: администратор — в админ-панель, остальные — в каталог. */
+/* Вход и регистрация*/
 const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 const alertBox = document.getElementById('auth-alert');
