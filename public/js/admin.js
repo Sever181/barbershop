@@ -3,11 +3,11 @@
 /* Админ-панель: таблица заявок, смена статуса и удаление */
 const tbody = document.getElementById('orders-body');
 const tableWrap = document.getElementById('table-wrap');
-const message = document.getElementById('orders-state'); // пустое состояние и ошибки
+const message = document.getElementById('orders-state'); 
 const countBox = document.getElementById('orders-count');
-let statuses = []; // справочник статусов для выпадающих списков
+let statuses = []; 
 
-/* Выпадающий список статуса; текущий статус отмечен как selected */
+/* Список статуса*/
 function statusSelect(order) {
   const options = statuses.map((s) =>
     `<option value="${s.StatusID}"${s.StatusID === order.StatusID ? ' selected' : ''}>${escapeHtml(s.StatusName)}</option>`
@@ -15,7 +15,7 @@ function statusSelect(order) {
   return `<select class="status-select" data-id="${order.OrderID}" data-status="${order.StatusID}">${options}</select>`;
 }
 
-/* Строки таблицы. data-label нужен CSS: на узком экране подпись колонки показывается рядом со значением */
+/* Строки таблицы*/
 function render(orders) {
   countBox.textContent = 'Всего заявок: ' + orders.length;
   tableWrap.hidden = !orders.length;
@@ -46,7 +46,7 @@ async function load() {
   }
 }
 
-/* Смена статуса: PATCH /api/orders/:id/status. Один обработчик на всю таблицу */
+/* Смена статуса*/
 tbody.addEventListener('change', async (e) => {
   const select = e.target.closest('.status-select');
   if (!select) return;
@@ -56,10 +56,10 @@ tbody.addEventListener('change', async (e) => {
   } catch (err) {
     showToast(err.message, true);
   }
-  load(); // таблица всегда показывает актуальные данные из БД
+  load(); 
 });
 
-/* Удаление: DELETE /api/orders/:id */
+/* Удаление*/
 tbody.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-delete]');
   if (!btn || !confirm('Удалить заявку №' + btn.dataset.delete + '?')) return;
