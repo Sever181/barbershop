@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarberShop — панель администратора</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">BARBER<span>SHOP</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация"></nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="page-title">
+        <h1>Заявки клиентов</h1>
+        <p>Меняйте статус заявки в списке или удаляйте записи, которые больше не нужны.</p>
+      </section>
+      <section>
+        <div class="admin-bar">
+          <span class="counter" id="orders-count" aria-live="polite"></span>
+        </div>
+        <!-- Таблица заявок: строки создаёт js/admin.js из данных БД -->
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">№</th><th scope="col">Клиент</th><th scope="col">Телефон</th>
+                <th scope="col">Услуга</th><th scope="col">Оплата</th><th scope="col">Статус</th><th scope="col">Дата записи</th>
+                <th scope="col">Комментарий</th><th scope="col">Создано</th><th scope="col">Действие</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+        <div id="orders-state"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Москва, ул. Садовая, 12</p>
+        <p><a href="tel:+74950000000" style="color:inherit">+7 (495) 000-00-00</a></p>
+        <p>info@barbershop.example</p>
+      </section>
+      <section>
+        <h3>Часы работы</h3>
+        <p>Пн–Пт: 10:00–21:00</p>
+        <p>Сб–Вс: 11:00–20:00</p>
+      </section>
+      <section>
+        <h3>BarberShop</h3>
+        <p>Учебный проект: Node.js, Express и MS SQL Server.</p>
+      </section>
+    </div>
+    <div class="container copy">© 2026 BarberShop. Учебная практика ПМ.01</div>
+  </footer>
+  <!-- admin.js — загрузка заявок, смена статуса и удаление -->
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarberShop — каталог услуг</title>
+  <meta name="description" content="Барбершоп: стрижки, борода, комплексные услуги. Выберите услугу и запишитесь онлайн.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Шапка сайта: логотип и навигация по трём страницам -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">BARBER<span>SHOP</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация"></nav>
+    </div>
+  </header>
+  <main>
+    <!-- Hero-секция: первый экран с приветствием и кнопками -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Барбершоп</h1>
+          <p>Выберите услугу и запишитесь онлайн за минуту.</p>
+          <div class="hero-actions">
+            <a class="btn" href="booking.html">Записаться</a>
+            <a class="btn btn-outline" href="#catalog">Смотреть услуги</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог: поиск и фильтр, карточки услуг создаёт скрипт js/index.js из данных БД -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Каталог услуг</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <label class="visually-hidden" for="search">Поиск по названию услуги</label>
+            <input class="input" id="search" type="search" placeholder="Поиск по названию, например «борода»" autocomplete="off">
+          </div>
+          <div class="chips" id="categories" role="group" aria-label="Категории услуг"></div>
+        </div>
+        <div id="services" class="cards" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <!-- Подвал с контактами -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Москва, ул. Садовая, 12</p>
+        <p><a href="tel:+74950000000" style="color:inherit">+7 (495) 000-00-00</a></p>
+        <p>info@barbershop.example</p>
+      </section>
+      <section>
+        <h3>Часы работы</h3>
+        <p>Пн–Пт: 10:00–21:00</p>
+        <p>Сб–Вс: 11:00–20:00</p>
+      </section>
+      <section>
+        <h3>BarberShop</h3>
+        <p>Учебный проект: Node.js, Express и MS SQL Server.</p>
+      </section>
+    </div>
+    <div class="container copy">© 2026 BarberShop. Учебная практика ПМ.01</div>
+  </footer>
+  <!-- common.js — общие функции; index.js — логика этой страницы -->
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

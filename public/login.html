@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarberShop — вход</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Шапка: на странице входа меню не нужно -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">BARBER<span>SHOP</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="auth-wrap">
+        <div class="auth-card">
+          <h1>Добро пожаловать</h1>
+          <p class="auth-sub">Войдите в аккаунт или зарегистрируйтесь, чтобы выбрать услугу и записаться.</p>
+
+          <!-- Переключатель «Вход / Регистрация» -->
+          <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+            <button class="tab" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">Вход</button>
+            <button class="tab" type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-form">Регистрация</button>
+          </div>
+
+          <div class="form-alert" id="auth-alert" role="alert" hidden></div>
+
+          <!-- Форма входа -->
+          <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <div class="field">
+              <label for="login-email">Почта</label>
+              <input class="input" id="login-email" type="email" autocomplete="username" maxlength="100" placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="login-password">Пароль</label>
+              <input class="input" id="login-password" type="password" autocomplete="current-password" maxlength="100">
+            </div>
+            <button class="btn wide-mobile" type="submit" id="login-btn">Войти</button>
+          </form>
+
+          <!-- Форма регистрации (скрыта, пока не выбрана вкладка) -->
+          <form id="register-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+            <div class="field">
+              <label for="reg-name">Ваше имя</label>
+              <input class="input" id="reg-name" type="text" autocomplete="name" maxlength="100" placeholder="Иван Петров">
+            </div>
+            <div class="field">
+              <label for="reg-email">Почта</label>
+              <input class="input" id="reg-email" type="email" autocomplete="username" maxlength="100" placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="reg-password">Пароль</label>
+              <input class="input" id="reg-password" type="password" autocomplete="new-password" maxlength="100" placeholder="Не короче 6 символов">
+            </div>
+            <div class="field">
+              <label for="reg-password2">Повторите пароль</label>
+              <input class="input" id="reg-password2" type="password" autocomplete="new-password" maxlength="100">
+            </div>
+            <button class="btn wide-mobile" type="submit" id="register-btn">Зарегистрироваться</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container copy">© 2026 BarberShop. Учебная практика ПМ.01</div>
+  </footer>
+
+  <!-- common.js — общие функции; login.js — логика входа и регистрации -->
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

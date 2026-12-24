@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarberShop — запись на услугу</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">BARBER<span>SHOP</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация"></nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="page-title">
+        <h1>Запись на услугу</h1>
+        <p>Заполните форму, и мы подтвердим запись по телефону. Все поля обязательны. Оплата услуги проходит на этой же странице.</p>
+      </section>
+      <section>
+        <!-- Форма записи. novalidate отключает стандартные подсказки браузера: проверку делает js/booking.js -->
+        <form class="form-card" id="booking-form" novalidate>
+
+          <div class="field">
+            <label for="service">Услуга</label>
+            <select class="input" id="service" name="service" required>
+              <option value="">Загрузка списка услуг…</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input class="input" id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Иван Петров" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input class="input" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+7 912 345-67-89" required>
+          </div>
+
+          <div class="field">
+            <label for="date">Дата и время</label>
+            <input class="input" id="date" name="date" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label for="comment">Комментарий</label>
+            <textarea class="input" id="comment" name="comment" maxlength="500" placeholder="Например: коротко по бокам, без усов" required></textarea>
+          </div>
+
+          <!-- Блок оплаты: сумма берётся из выбранной услуги. Оплата учебная: деньги не списываются, данные карты не нужны -->
+          <div class="pay-box" aria-live="polite">
+            <div>
+              <div class="pay-label">К оплате</div>
+              <div class="pay-note">Учебная оплата: деньги не списываются</div>
+            </div>
+            <div class="pay-amount" id="pay-amount">—</div>
+          </div>
+
+          <button class="btn wide-mobile" id="submit-btn" type="submit">Оплатить и записаться</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Москва, ул. Садовая, 12</p>
+        <p><a href="tel:+74950000000" style="color:inherit">+7 (495) 000-00-00</a></p>
+        <p>info@barbershop.example</p>
+      </section>
+      <section>
+        <h3>Часы работы</h3>
+        <p>Пн–Пт: 10:00–21:00</p>
+        <p>Сб–Вс: 11:00–20:00</p>
+      </section>
+      <section>
+        <h3>BarberShop</h3>
+        <p>Учебный проект: Node.js, Express и MS SQL Server.</p>
+      </section>
+    </div>
+    <div class="container copy">© 2026 BarberShop. Учебная практика ПМ.01</div>
+  </footer>
+  <!-- booking.js — загрузка услуг, проверка формы и отправка заявки -->
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
