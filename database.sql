@@ -1,12 +1,4 @@
-/* =====================================================================
-   BarberShop — учебная практика ПМ.01
-   Скрипт для SQL Server Management Studio (SSMS).
-   Запускать целиком (F5). Повторный запуск пересоздаёт таблицы
-   (все данные, включая добавленные заявки и аккаунты, будут удалены).
-   Таблицы: Users, Categories, Services, Statuses, Orders.
-   ===================================================================== */
 
--- 1. Создание базы данных (если ещё нет)
 USE master;
 GO
 IF DB_ID(N'BarberShop') IS NULL
@@ -15,16 +7,8 @@ GO
 USE BarberShop;
 GO
 
--- 2. Удаление старых таблиц (сначала дочерние, чтобы не нарушить внешние ключи)
-IF OBJECT_ID(N'dbo.Orders', N'U')     IS NOT NULL DROP TABLE dbo.Orders;
-IF OBJECT_ID(N'dbo.Services', N'U')   IS NOT NULL DROP TABLE dbo.Services;
-IF OBJECT_ID(N'dbo.Statuses', N'U')   IS NOT NULL DROP TABLE dbo.Statuses;
-IF OBJECT_ID(N'dbo.Categories', N'U') IS NOT NULL DROP TABLE dbo.Categories;
-IF OBJECT_ID(N'dbo.Users', N'U')      IS NOT NULL DROP TABLE dbo.Users;
-GO
 
--- 3. Пользователи сайта. Пароль хранится в открытом виде в столбце Password (так задано в требованиях).
---    Role: 'admin' видит только админ-панель, 'user' видит каталог и оплату услуг.
+--Пользователи сайта.
 CREATE TABLE dbo.Users (
     UserID       INT           NOT NULL IDENTITY(1,1),
     Email        NVARCHAR(100) NOT NULL,
@@ -33,12 +17,12 @@ CREATE TABLE dbo.Users (
     Role         NVARCHAR(20)  NOT NULL CONSTRAINT DF_Users_Role DEFAULT N'user',
     CreatedAt    DATETIME      NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT GETDATE(),
     CONSTRAINT PK_Users       PRIMARY KEY (UserID),
-    CONSTRAINT UQ_Users_Email UNIQUE (Email),                       -- одна почта = один аккаунт
-    CONSTRAINT CK_Users_Role  CHECK (Role IN (N'admin', N'user'))   -- допустимы только две роли
+    CONSTRAINT UQ_Users_Email UNIQUE (Email),                      
+    CONSTRAINT CK_Users_Role  CHECK (Role IN (N'admin', N'user'))  
 );
 GO
 
--- 4. Категории услуг (справочник)
+-- Категории услуг
 CREATE TABLE dbo.Categories (
     CategoryID   INT           NOT NULL IDENTITY(1,1),
     CategoryName NVARCHAR(100) NOT NULL,
@@ -47,7 +31,7 @@ CREATE TABLE dbo.Categories (
 );
 GO
 
--- 5. Услуги (связь многие-к-одному с Categories)
+--Услуги
 CREATE TABLE dbo.Services (
     ServiceID   INT            NOT NULL IDENTITY(1,1),
     CategoryID  INT            NOT NULL,
@@ -61,7 +45,7 @@ CREATE TABLE dbo.Services (
 );
 GO
 
--- 6. Статусы заявок (справочник)
+--Статусы заявок 
 CREATE TABLE dbo.Statuses (
     StatusID   INT          NOT NULL IDENTITY(1,1),
     StatusName NVARCHAR(50) NOT NULL,
@@ -70,8 +54,7 @@ CREATE TABLE dbo.Statuses (
 );
 GO
 
--- 7. Заявки. Связаны с Users (кто оформил), Services (какая услуга) и Statuses (этап).
---    Amount — цена услуги на момент оплаты, IsPaid / PaidAt — признак и время оплаты.
+--Заявки. 
 CREATE TABLE dbo.Orders (
     OrderID     INT           NOT NULL IDENTITY(1,1),
     UserID      INT           NOT NULL,
@@ -94,23 +77,23 @@ CREATE TABLE dbo.Orders (
 );
 GO
 
--- 8. Тестовые данные: аккаунты (UserID 1 — администратор, UserID 2 — обычный пользователь).
+--Аккаунты
 INSERT INTO dbo.Users (Email, Password, FullName, Role) VALUES
 (N'gogodzejstanislav@gmail.com', N'sever1', N'Администратор', N'admin'),
 (N'stanislavgogodzej@gmail.com', N'sever2', N'Станислав', N'user');
 GO
 
--- 9. Тестовые данные: статусы (порядок важен: «Новая» получает StatusID = 1)
+--Статусы 
 INSERT INTO dbo.Statuses (StatusName) VALUES
 (N'Новая'), (N'В работе'), (N'Выполнена'), (N'Отменена');
 GO
 
--- 10. Тестовые данные: категории
+--Категории
 INSERT INTO dbo.Categories (CategoryName) VALUES
 (N'Стрижки'), (N'Борода'), (N'Комплексные услуги');
 GO
 
--- 11. Тестовые данные: услуги (CategoryID: 1 — Стрижки, 2 — Борода, 3 — Комплексные)
+--Услуги
 INSERT INTO dbo.Services (CategoryID, Title, Description, Price, ImageURL) VALUES
 (1, N'Мужская стрижка',            N'Классическая или современная стрижка ножницами и машинкой с мытьём головы и укладкой.', 1200.00, N'img/haircut.svg'),
 (1, N'Стрижка машинкой',           N'Быстрая стрижка под одну или несколько насадок, оформление контура и висков.',          800.00,  N'img/haircut.svg'),
@@ -123,8 +106,7 @@ INSERT INTO dbo.Services (CategoryID, Title, Description, Price, ImageURL) VALUE
 (3, N'VIP: стрижка, борода, укладка', N'Полный образ: стрижка, борода, королевское бритьё шеи, укладка и уход.',             2800.00, N'img/combo.svg');
 GO
 
--- 12. Тестовые данные: заявки пользователя UserID = 2 (даты считаются от текущего дня).
---     Отменённая заявка не оплачена (IsPaid = 0), остальные оплачены.
+--Заявки пользователя
 INSERT INTO dbo.Orders (UserID, ServiceID, StatusID, ClientName, ClientPhone, OrderDate, Comment, Amount, IsPaid, PaidAt) VALUES
 (2, 1, 3, N'Иван Петров',      '+7 912 345-67-89', DATEADD(HOUR, 11, DATEADD(DAY, -3, CAST(CAST(GETDATE() AS DATE) AS DATETIME))), N'Пожелание: покороче по бокам', 1200.00, 1, GETDATE()),
 (2, 7, 3, N'Алексей Смирнов',  '+7 905 111-22-33', DATEADD(HOUR, 15, DATEADD(DAY, -2, CAST(CAST(GETDATE() AS DATE) AS DATETIME))), N'Борода короткая, без усов',     1900.00, 1, GETDATE()),
@@ -134,29 +116,4 @@ INSERT INTO dbo.Orders (UserID, ServiceID, StatusID, ClientName, ClientPhone, Or
 (2, 2, 4, N'Андрей Волков',    '+7 933 222-33-44', DATEADD(HOUR, 19, DATEADD(DAY, -1, CAST(CAST(GETDATE() AS DATE) AS DATETIME))), N'Клиент отменил по телефону',   800.00,  0, NULL);
 GO
 
-/* =====================================================================
-   ДЕМОНСТРАЦИОННЫЕ ЗАПРОСЫ (раскомментируйте нужный и выполните)
-   ===================================================================== */
 
--- INNER JOIN: все заявки с названиями услуг и статусов и почтой аккаунта
--- SELECT o.OrderID, u.Email, o.ClientName, o.ClientPhone, s.Title AS ServiceTitle, o.Amount, o.IsPaid,
---        st.StatusName, o.OrderDate, o.Comment, o.CreatedAt
--- FROM dbo.Orders AS o
--- INNER JOIN dbo.Users AS u     ON u.UserID = o.UserID
--- INNER JOIN dbo.Services AS s  ON s.ServiceID = o.ServiceID
--- INNER JOIN dbo.Statuses AS st ON st.StatusID = o.StatusID
--- ORDER BY o.OrderDate DESC;
-
--- WHERE: услуги категории «Стрижки» (CategoryID = 1)
--- SELECT ServiceID, CategoryID, Title, Price
--- FROM dbo.Services
--- WHERE CategoryID = 1;
-
--- WHERE + JOIN: услуги категории «Борода» по названию категории
--- SELECT s.Title, s.Price, c.CategoryName
--- FROM dbo.Services AS s
--- INNER JOIN dbo.Categories AS c ON c.CategoryID = s.CategoryID
--- WHERE c.CategoryName = N'Борода';
-
--- Аккаунты: почты, пароли и роли
--- SELECT UserID, Email, Password, FullName, Role FROM dbo.Users;
