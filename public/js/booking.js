@@ -1,7 +1,6 @@
 'use strict';
 
-/* Оплата и запись на услугу: проверка формы и отправка заявки на сервер.
-   Сумма к оплате равна цене выбранной услуги. */
+/* Оплата и запись на услугу */
 const form = document.getElementById('booking-form');
 const serviceSelect = document.getElementById('service');
 const nameInput = document.getElementById('name');
@@ -13,7 +12,6 @@ const submitBtn = document.getElementById('submit-btn');
 let services = [];
 let currentUser;
 
-/* Нельзя выбрать прошедшую дату: в min записываем текущее местное время в формате ГГГГ-ММ-ДДTчч:мм */
 const now = new Date();
 now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
 dateInput.min = now.toISOString().slice(0, 16);
@@ -36,7 +34,6 @@ async function loadServices() {
     services = await api('/services');
     serviceSelect.innerHTML = '<option value="">Выберите услугу</option>' + services.map((s) =>
       `<option value="${s.ServiceID}">${escapeHtml(s.Title)} — ${formatPrice(s.Price)}</option>`).join('');
-    // Если пришли по кнопке «Оплатить» из каталога, услуга выбирается сразу (адрес вида booking.html?serviceId=3)
     serviceSelect.value = new URLSearchParams(location.search).get('serviceId') || '';
     updateAmount();
   } catch (e) {
@@ -44,7 +41,7 @@ async function loadServices() {
   }
 }
 
-/* Проверка формы: возвращает текст первой ошибки или пустую строку */
+/* Проверка формы */
 function validate() {
   if (!serviceSelect.value) return 'Выберите услугу';
   const name = nameInput.value.trim();
@@ -87,7 +84,7 @@ form.addEventListener('submit', async (e) => {
   submitBtn.disabled = false;
 });
 
-/* Старт: проверяем вход, подставляем имя из аккаунта, загружаем услуги */
+/* Проверяем вход, подставляем имя из аккаунта, загружаем услуги */
 initPage('user').then((user) => {
   currentUser = user;
   nameInput.value = user.fullName;
