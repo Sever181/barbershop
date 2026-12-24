@@ -1,9 +1,9 @@
 'use strict';
 
-/* Сессии: после входа сервер выдаёт браузеру случайный ключ в cookie и помнит, чей это ключ */
+/* После входа сервер выдаёт браузеру случайный ключ в cookie и помнит, чей это ключ */
 const crypto = require('crypto');
 
-const sessions = new Map(); // ключ сессии -> данные пользователя
+const sessions = new Map(); 
 
 /* Создаёт сессию и отправляет ключ браузеру в cookie */
 function startSession(res, user) {
