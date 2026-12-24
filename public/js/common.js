@@ -1,8 +1,7 @@
 'use strict';
 
-/* Общие функции для всех страниц */
 
-/* Запрос к серверу: возвращает JSON или бросает ошибку с понятным текстом */
+/* Запрос к серверу, возвращает JSON или бросает ошибку с понятным текстом */
 async function api(path, options = {}) {
   let response;
   try {
@@ -17,7 +16,7 @@ async function api(path, options = {}) {
   return data;
 }
 
-/* Защита от XSS: опасные символы из БД заменяются на безопасные перед вставкой в HTML */
+/* Опасные символы из БД заменяются на безопасные  */
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -34,7 +33,7 @@ function formatDate(text) {
   return text.slice(8, 10) + '.' + text.slice(5, 7) + '.' + text.slice(0, 4) + ' ' + text.slice(11, 16);
 }
 
-/* Телефон: необязательный +, затем цифры, пробелы, скобки и дефисы (10–20 символов) */
+/* Проверка телефона*/
 function isValidPhone(phone) {
   return /^\+?[0-9()\s-]{10,20}$/.test(phone);
 }
@@ -48,13 +47,11 @@ function showToast(message, isError) {
   setTimeout(() => toast.remove(), 4000);
 }
 
-/* Страница по роли: администратор — админ-панель, остальные — каталог */
+/* Страница по роли*/
 function homeFor(role) {
   return role === 'admin' ? 'admin.html' : 'index.html';
 }
 
-/* Проверка входа при открытии страницы. Не вошёл — на страницу входа, чужая роль — на свою страницу.
-   Иначе рисует меню и возвращает пользователя. */
 async function initPage(role) {
   try {
     const { user } = await api('/auth/me');
@@ -66,7 +63,7 @@ async function initPage(role) {
   } catch (e) {
     location.replace('/login.html');
   }
-  return new Promise(() => {}); // остальной код страницы не выполняется
+  return new Promise(() => {}); 
 }
 
 /* Меню зависит от роли */
