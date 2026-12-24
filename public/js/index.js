@@ -1,13 +1,13 @@
 'use strict';
 
-/* Главная: каталог услуг. Данные берутся из БД, фильтр и поиск работают без перезагрузки страницы */
+/* Каталог услуг */
 const categoriesBox = document.getElementById('categories');
 const servicesBox = document.getElementById('services');
 const countBox = document.getElementById('result-count');
 const searchInput = document.getElementById('search');
 let categoryId = ''; // выбранная категория (пусто — все)
 
-/* Кнопки категорий; первая кнопка «Все» сбрасывает фильтр */
+/* Кнопки категорий */
 function renderCategories(list) {
   const items = [{ CategoryID: '', CategoryName: 'Все' }, ...list];
   categoriesBox.innerHTML = items.map((c) =>
@@ -15,7 +15,7 @@ function renderCategories(list) {
   ).join('');
 }
 
-/* Карточки услуг: map превращает каждую запись из БД в HTML, join склеивает их */
+/* Карточки услуг*/
 function renderServices(list) {
   countBox.textContent = 'Найдено: ' + list.length;
   if (!list.length) {
@@ -49,7 +49,7 @@ async function loadServices() {
   }
 }
 
-/* Клик по категории (один обработчик на весь блок кнопок) */
+/* Клик по категории */
 categoriesBox.addEventListener('click', (e) => {
   const btn = e.target.closest('.chip');
   if (!btn) return;
@@ -58,10 +58,10 @@ categoriesBox.addEventListener('click', (e) => {
   loadServices();
 });
 
-/* Поиск по названию: событие input срабатывает при каждом изменении текста */
+/* Поиск по названию*/
 searchInput.addEventListener('input', loadServices);
 
-/* Старт: проверяем вход, затем загружаем категории и услуги */
+/* Проверяем вход, затем загружаем категории и услуги */
 initPage('user').then(async () => {
   try {
     renderCategories(await api('/categories'));
