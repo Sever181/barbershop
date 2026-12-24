@@ -10,7 +10,7 @@ const auth = require('./auth');
 
 const app = express();
 app.use(cors());
-app.use(express.json()); // JSON из тела запроса попадает в req.body
+app.use(express.json()); 
 
 /* Подключение к БД создаётся один раз и используется всеми запросами */
 let pool;
@@ -23,7 +23,7 @@ const PHONE_RE = /^\+?[0-9()\s-]{10,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SERVER_ERROR = { error: 'Ошибка сервера. Проверьте подключение к SQL Server.' };
 
-/* ---------- Права доступа: admin видит админ-панель, user — каталог и оплату ---------- */
+/*Права доступа: admin видит админ-панель, user — каталог и оплату  */
 
 const homeFor = (role) => (role === 'admin' ? '/admin.html' : '/index.html');
 
@@ -48,18 +48,16 @@ function requireRole(role) {
   };
 }
 
-/* Эти маршруты стоят до express.static, поэтому проверка срабатывает раньше выдачи страницы */
 app.get(['/', '/index.html', '/booking.html'], pageGuard('user'));
 app.get('/admin.html', pageGuard('admin'));
 app.get('/login.html', (req, res, next) => {
   const user = auth.getUser(req);
-  if (user) return res.redirect(homeFor(user.role)); // уже вошёл — на свою страницу
+  if (user) return res.redirect(homeFor(user.role)); 
   next();
 });
 
 app.use(express.static(path.join(__dirname, 'public'))); // стили, скрипты, картинки, страница входа
 
-/* ---------- Вход, регистрация, выход ---------- */
 
 /* Регистрация: новый аккаунт всегда получает роль user */
 app.post('/api/auth/register', async (req, res) => {
@@ -127,8 +125,7 @@ app.post('/api/auth/logout', (req, res) => {
   res.json({ message: 'Вы вышли из аккаунта' });
 });
 
-/* ---------- Каталог (роль user) ---------- */
-
+/*Каталог (роль user)*/
 app.get('/api/categories', requireRole('user'), async (req, res) => {
   try {
     const pool = await getPool();
@@ -148,7 +145,7 @@ app.get('/api/services', requireRole('user'), async (req, res) => {
                  FROM dbo.Services AS s
                  INNER JOIN dbo.Categories AS c ON c.CategoryID = s.CategoryID
                  WHERE 1 = 1`;
-    // Значения передаются параметрами (@...), а не вставляются в текст запроса: так SQL-инъекция невозможна
+    
     if (req.query.categoryId) {
       request.input('categoryId', sql.Int, req.query.categoryId);
       query += ' AND s.CategoryID = @categoryId';
@@ -165,10 +162,7 @@ app.get('/api/services', requireRole('user'), async (req, res) => {
   }
 });
 
-/* ---------- Оплата и запись (роль user) ---------- */
-
-/* Оплата учебная: деньги не списываются. Цена берётся из таблицы Services, а не из браузера,
-   поэтому сумму оплаты подменить нельзя. */
+/* Оплата и запись (роль user)*/
 app.post('/api/orders', requireRole('user'), async (req, res) => {
   const { serviceId } = req.body;
   const name = String(req.body.clientName || '').trim();
@@ -187,8 +181,6 @@ app.post('/api/orders', requireRole('user'), async (req, res) => {
 
   try {
     const pool = await getPool();
-    // INSERT ... SELECT вставляет заявку только если услуга существует и сразу берёт её цену в Amount.
-    // StatusID и CreatedAt заполняются значениями по умолчанию (1 = «Новая», текущее время).
     const r = await pool.request()
       .input('userId', sql.Int, req.user.id)
       .input('serviceId', sql.Int, serviceId)
@@ -209,8 +201,7 @@ app.post('/api/orders', requireRole('user'), async (req, res) => {
   }
 });
 
-/* ---------- Админ-панель (роль admin) ---------- */
-
+/*Админ-панель*/
 app.get('/api/statuses', requireRole('admin'), async (req, res) => {
   try {
     const pool = await getPool();
@@ -222,8 +213,7 @@ app.get('/api/statuses', requireRole('admin'), async (req, res) => {
   }
 });
 
-/* Все заявки: INNER JOIN подставляет названия услуги и статуса вместо их номеров.
-   CONVERT(..., 120) возвращает дату строкой «ГГГГ-ММ-ДД чч:мм» */
+
 app.get('/api/orders', requireRole('admin'), async (req, res) => {
   try {
     const pool = await getPool();
@@ -250,7 +240,7 @@ app.patch('/api/orders/:id/status', requireRole('admin'), async (req, res) => {
       .input('id', sql.Int, req.params.id)
       .input('statusId', sql.Int, req.body.statusId)
       .query('UPDATE dbo.Orders SET StatusID = @statusId WHERE OrderID = @id');
-    if (!r.rowsAffected[0]) return res.status(404).json({ error: 'Заявка не найдена' }); // rowsAffected — сколько строк изменено
+    if (!r.rowsAffected[0]) return res.status(404).json({ error: 'Заявка не найдена' });
     res.json({ message: 'Статус обновлён' });
   } catch (e) {
     console.error(e);
@@ -272,7 +262,7 @@ app.delete('/api/orders/:id', requireRole('admin'), async (req, res) => {
   }
 });
 
-/* ---------- Запуск ---------- */
+/* Запуск  */
 app.listen(config.port, () => {
   console.log(`Сервер запущен, порт ${config.port}`);
   getPool()
